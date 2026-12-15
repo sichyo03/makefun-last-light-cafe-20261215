@@ -1,0 +1,169 @@
+/* LAST LIGHT CAFÉ — sunset chrome around two café panels. The page
+   background itself drains toward dusk as --dusk goes 0 to 1. */
+
+* { box-sizing: border-box; }
+
+body {
+  --dusk: 0;
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fff3e0;
+  background:
+    linear-gradient(rgba(27, 24, 68, calc(var(--dusk) * 0.55)), rgba(27, 24, 68, calc(var(--dusk) * 0.55))),
+    linear-gradient(180deg, #5b3a5e 0%, #c44569 38%, #e76f51 68%, #f4a261 100%);
+}
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 14px 22px 18px; }
+
+.masthead {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 20px; flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0; font-size: 44px; letter-spacing: 3px; line-height: 1;
+  color: #ffd97a; text-shadow: 0 3px 0 #7a2e4d, 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.tagline { margin: 6px 0 0; font-size: 19px; font-style: italic; color: #ffe9d6; }
+
+.hud-stats { display: flex; gap: 12px; align-items: stretch; }
+
+.stat {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  min-width: 118px; padding: 7px 14px; border-radius: 12px;
+  background: rgba(58, 36, 56, 0.72); border: 2px solid rgba(255, 217, 122, 0.55);
+}
+
+.stat-label { font-size: 15px; font-weight: bold; letter-spacing: 1.5px; color: #ffd97a; }
+.stat-value { font-size: 26px; font-weight: bold; line-height: 1.05; }
+
+.sun-track {
+  display: flex; align-items: center; gap: 12px; margin: 14px 0 10px;
+  padding: 8px 16px; border-radius: 14px;
+  background: rgba(58, 36, 56, 0.72); border: 2px solid rgba(255, 217, 122, 0.55);
+}
+
+.sun-end { font-size: 24px; color: #ffd97a; }
+.sun-end.dusk { color: #b8c6ff; }
+
+.sun-rail {
+  position: relative; flex: 1; height: 18px; border-radius: 999px;
+  background: linear-gradient(90deg, #ffd97a, #f4a261 30%, #e76f8a 58%, #7b5ea7 82%, #2b2d5c);
+  border: 2px solid rgba(255, 243, 224, 0.7);
+}
+
+.sun-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 100%;
+  border-radius: 999px; background: rgba(255, 243, 200, 0.35);
+  border-right: 3px solid rgba(255, 248, 220, 0.9);
+}
+
+.sun-dot {
+  position: absolute; top: 50%; transform: translateY(-54%);
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #ffe9a8; color: #c96a1e; font-size: 19px;
+  border: 2px solid #f4a261; box-shadow: 0 0 16px 5px rgba(255, 217, 122, 0.75);
+}
+
+.time-label { font-size: 28px; font-weight: bold; min-width: 74px; text-align: right; color: #ffe9a8; }
+
+.counter-row {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 10px;
+}
+
+.counter {
+  display: flex; align-items: center; gap: 14px; padding: 7px 16px;
+  border-radius: 12px; background: rgba(58, 36, 56, 0.72);
+  border: 2px solid rgba(255, 217, 122, 0.55);
+}
+
+.found-label { font-size: 17px; font-weight: bold; letter-spacing: 1px; color: #7bf1d3; }
+.left-label { font-size: 24px; font-weight: bold; letter-spacing: 1px; color: #ff8a70; }
+
+.pips { display: flex; gap: 5px; }
+.pip {
+  width: 17px; height: 17px; border-radius: 50%;
+  border: 2.5px solid #ffd97a; background: transparent;
+}
+.pip-found { background: #ff5d47; border-color: #fff3e0; box-shadow: 0 0 8px rgba(255, 93, 71, 0.9); }
+
+.controls { display: flex; gap: 10px; }
+
+button {
+  font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
+  padding: 9px 18px; border-radius: 12px; color: #3a2438;
+  background: #ffd97a; border: 2px solid #7a2e4d;
+  box-shadow: 0 3px 0 #7a2e4d;
+}
+button:hover { background: #ffe9a8; }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #7a2e4d; }
+button.primary { font-size: 19px; padding: 12px 26px; background: #ff8a70; color: #fff8ec; }
+
+.panels {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+}
+
+.panels.shake { animation: shake 0.32s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  55% { transform: translateX(6px); }
+  80% { transform: translateX(-3px); }
+}
+
+.panel-card {
+  margin: 0; padding: 10px 12px 12px; border-radius: 18px;
+  background: #fff8ec; border: 3px solid #3a2438;
+  box-shadow: 0 10px 28px rgba(30, 10, 40, 0.45);
+}
+
+.panel-card figcaption {
+  text-align: center; font-size: 19px; font-weight: bold;
+  letter-spacing: 6px; color: #7a2e4d; padding-bottom: 8px;
+}
+
+.panel { position: relative; cursor: crosshair; border-radius: 10px; overflow: hidden; }
+.panel svg { display: block; width: 100%; height: auto; }
+.panel svg.overlay { position: absolute; inset: 0; height: 100%; pointer-events: none; }
+
+.overlay {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(43, 45, 92, 0.45); border-radius: 18px;
+}
+.overlay.hidden { display: none; }
+
+.overlay-card {
+  max-width: 560px; text-align: center; padding: 30px 38px;
+  border-radius: 20px; background: #fff8ec; color: #3a2438;
+  border: 3px solid #3a2438; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.overlay-card h2 { margin: 0 0 10px; font-size: 36px; letter-spacing: 1px; color: #7a2e4d; }
+.overlay-card p { font-size: 18px; line-height: 1.45; margin: 8px 0; }
+.big-score { font-size: 30px !important; font-weight: bold; color: #e4572e; }
+
+.foot {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 12px; font-size: 16px; font-style: italic; color: #ffe9d6;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+  padding: 12px 24px; border-radius: 999px; font-size: 18px; font-weight: bold;
+  background: #3a2438; color: #ffe9a8; border: 2px solid #ffd97a;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4); z-index: 9; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.bad { color: #ffb3a3; border-color: #ff5d47; }
+.toast.good { color: #b8ffe9; border-color: #7bf1d3; }
+.toast.hint { color: #c9f7ec; border-color: #7bf1d3; }
+
+@media (max-width: 820px) {
+  .panels { grid-template-columns: 1fr; }
+  h1 { font-size: 32px; }
+}

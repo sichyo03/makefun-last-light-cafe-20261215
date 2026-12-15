@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAST LIGHT CAFÉ — find every change before sunset drains the sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <div class="title-block">
+      <h1>LAST LIGHT CAFÉ</h1>
+      <p class="tagline">Find every change before sunset drains the sky.</p>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-label" id="round-label">ROUND 1 / 3</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score-label">0</span></div>
+      <div class="stat"><span class="stat-label" id="streak-label">STREAK —</span></div>
+    </div>
+  </header>
+
+  <section class="sun-track" aria-label="Time left before sunset">
+    <span class="sun-end">☀</span>
+    <div class="sun-rail">
+      <div class="sun-fill" id="sun-fill"></div>
+      <div class="sun-dot" id="sun-dot">☀</div>
+    </div>
+    <span class="sun-end dusk">☾</span>
+    <span class="time-label" id="time-label">1:30</span>
+  </section>
+
+  <section class="counter-row">
+    <div class="counter">
+      <span class="found-label" id="found-label">0 FOUND</span>
+      <span class="pips" id="pips"></span>
+      <span class="left-label" id="left-label">7 LEFT</span>
+    </div>
+    <div class="controls">
+      <button id="hint-btn" type="button">Pip hint −5s (H)</button>
+      <button id="restart-btn" type="button">Restart (R)</button>
+    </div>
+  </section>
+
+  <section class="panels">
+    <figure class="panel-card">
+      <figcaption>BEFORE</figcaption>
+      <div class="panel" id="panel-before" title="Click a difference"></div>
+    </figure>
+    <figure class="panel-card">
+      <figcaption>AFTER</figcaption>
+      <div class="panel" id="panel-after" title="Click a difference"></div>
+    </figure>
+    <div class="overlay hidden" id="overlay">
+      <div class="overlay-card" id="overlay-card"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Click either picture — a find rings on both. Wrong click −3s.</span>
+    <span>3 rounds: 7 · 10 · 12 changes as the light fades.</span>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
