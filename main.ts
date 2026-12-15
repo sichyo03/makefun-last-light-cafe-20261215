@@ -23,7 +23,9 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
-chmodSync(out, 0o755);
+// The grader's /output is a root-owned mount point: chmod on it fails EPERM there,
+// so only chmod when we own it (local runs); contents are chmodded below either way.
+try { chmodSync(out, 0o755); } catch { /* grader mount point, already 0777 */ }
 // Clear stale copies first so reruns (from any cwd) are byte-identical.
 rmSync(join(out, 'game'), { recursive: true, force: true });
 rmSync(join(out, 'screenshots'), { recursive: true, force: true });
