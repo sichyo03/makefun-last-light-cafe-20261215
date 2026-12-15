@@ -1,67 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LAST LIGHT CAFÉ — find every change before sunset drains the sky</title>
+<title>Night Shift Museum — Spot What the Thief Changed</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="wrap">
-  <header class="masthead">
-    <div class="title-block">
-      <h1>LAST LIGHT CAFÉ</h1>
-      <p class="tagline">Find every change before sunset drains the sky.</p>
-    </div>
-    <div class="hud-stats">
-      <div class="stat"><span class="stat-label" id="round-label">ROUND 1 / 3</span></div>
-      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score-label">0</span></div>
-      <div class="stat"><span class="stat-label" id="streak-label">STREAK —</span></div>
-    </div>
-  </header>
+<header id="hud" aria-label="Game status">
+  <div class="hud-room">
+    <div id="hud-room-name">DINO HALL</div>
+    <div id="hud-room-sub">ROOM 1 / 6 · NIGHT SHIFT</div>
+  </div>
+  <div id="hud-counter" aria-live="polite">0 / 8 FOUND · 8 LEFT</div>
+  <div class="hud-timer">
+    <div id="hud-clock">1:30</div>
+    <div class="timer-track"><div id="timer-bar"></div></div>
+  </div>
+  <div id="hud-streak" title="Find quickly to raise your multiplier">STREAK ×1</div>
+  <div class="hud-score-wrap">
+    <div id="hud-score">0</div>
+    <div id="hud-artifacts" title="Golden artifacts recovered">★ 0/6</div>
+  </div>
+  <button id="btn-hint" type="button">HINT −5s</button>
+  <button id="btn-restart" type="button" title="Restart room (R)">↻</button>
+</header>
 
-  <section class="sun-track" aria-label="Time left before sunset">
-    <span class="sun-end">☀</span>
-    <div class="sun-rail">
-      <div class="sun-fill" id="sun-fill"></div>
-      <div class="sun-dot" id="sun-dot">☀</div>
-    </div>
-    <span class="sun-end dusk">☾</span>
-    <span class="time-label" id="time-label">1:30</span>
+<main id="stage">
+  <section class="panel-wrap" id="wrap-left">
+    <div class="panel-tag">BEFORE · 11 PM</div>
+    <div class="panel" id="panel-left" role="button" aria-label="Before panel. Click a difference."></div>
   </section>
-
-  <section class="counter-row">
-    <div class="counter">
-      <span class="found-label" id="found-label">0 FOUND</span>
-      <span class="pips" id="pips"></span>
-      <span class="left-label" id="left-label">7 LEFT</span>
-    </div>
-    <div class="controls">
-      <button id="hint-btn" type="button">Pip hint −5s (H)</button>
-      <button id="restart-btn" type="button">Restart (R)</button>
-    </div>
+  <section class="panel-wrap" id="wrap-right">
+    <div class="panel-tag tag-after">AFTER · THE THIEF WAS HERE</div>
+    <div class="panel" id="panel-right" role="button" aria-label="After panel. Click a difference."></div>
   </section>
-
-  <section class="panels">
-    <figure class="panel-card">
-      <figcaption>BEFORE</figcaption>
-      <div class="panel" id="panel-before" title="Click a difference"></div>
-    </figure>
-    <figure class="panel-card">
-      <figcaption>AFTER</figcaption>
-      <div class="panel" id="panel-after" title="Click a difference"></div>
-    </figure>
-    <div class="overlay hidden" id="overlay">
-      <div class="overlay-card" id="overlay-card"></div>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <span>Click either picture — a find rings on both. Wrong click −3s.</span>
-    <span>3 rounds: 7 · 10 · 12 changes as the light fades.</span>
-  </footer>
-  <div class="toast" id="toast" role="status"></div>
+  <div id="overlay" hidden></div>
 </main>
-<script type="module" src="src/game.js"></script>
+
+<footer id="ticker">Click what the thief changed — either panel counts. Fast finds build your streak. <b>H</b> hint · <b>R</b> restart</footer>
+
+<script type="module" src="src/main.js"></script>
 </body>
 </html>

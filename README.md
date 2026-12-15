@@ -4,15 +4,15 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/sichyo03/makefun-last-light-cafe-20261215/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/sichyo03/makefun-last-light-cafe-20261215/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-**LAST LIGHT CAFÉ — find every change before sunset drains the sky.**
-Two near-identical sunset café pictures side by side; click either one and
-every find rings in coral on both. A sun-track timer drains across the top
-while the sun sinks inside both pictures and the sky darkens. Three rounds
-raise the hunt: 7 changes in 90s, 10 in 75s, 12 in 60s — streak bonuses,
-wrong clicks cost 3s of sunlight, and Pip the robot barista points at a
-quadrant for a 5s hint. One parametric SVG scene renders both panels, so
-the only differences are the ones hiding in plain sight: a sign that reads
-LAST NIGHT, a vanished croissant, a cat that grew a cream patch.
+**NIGHT SHIFT MUSEUM — spot what the thief changed before opening.**
+Six museum rooms after closing: Dino Hall, Ocean Room, Egypt Hall, Gem
+Vault, Rainforest Dome, Rooftop Café. Each room shows BEFORE 11 PM beside
+AFTER — the thief was here — full-bleed, with 45+ props on shelves and
+ledges and one golden artifact stolen per room. Find 8, 10, 11, 12, 14,
+then 15 changes against timers shrinking 90s to 60s. Click either panel:
+every find stamps a check ring on both. Fast finds chain a streak
+multiplier up to ×5, wrong clicks cost 3 seconds, and a hint outlines the
+quadrant hiding a change for 5 seconds.
 
 ## Run it
 
