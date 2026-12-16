@@ -1,46 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Night Shift Museum — Spot What the Thief Changed</title>
-<link rel="icon" href="data:,">
+<title>BIG SIGNAL — Spot 7 Giant Differences</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="hud" aria-label="Game status">
-  <div class="hud-room">
-    <div id="hud-room-name">DINO HALL</div>
-    <div id="hud-room-sub">ROOM 1 / 6 · NIGHT SHIFT</div>
-  </div>
-  <div id="hud-counter" aria-live="polite">0 / 8 FOUND · 8 LEFT</div>
-  <div class="hud-timer">
-    <div id="hud-clock">1:30</div>
-    <div class="timer-track"><div id="timer-bar"></div></div>
-  </div>
-  <div id="hud-streak" title="Find quickly to raise your multiplier">STREAK ×1</div>
-  <div class="hud-score-wrap">
-    <div id="hud-score">0</div>
-    <div id="hud-artifacts" title="Golden artifacts recovered">★ 0/6</div>
-  </div>
-  <button id="btn-hint" type="button">HINT −5s</button>
-  <button id="btn-restart" type="button" title="Restart room (R)">↻</button>
+<header id="hud">
+  <div id="brand">🔭 BIG SIGNAL</div>
+  <div id="sceneName">HARBOR</div>
+  <div id="counter">FOUND <b id="foundCount">0</b>/7 · <span id="remainBox"><b id="remainCount">7</b> LEFT</span></div>
+  <div id="timer">⏱ 2:00</div>
+  <button id="hintBtn" type="button">💡 HINT</button>
+  <button id="soundBtn" type="button">🔊</button>
 </header>
-
+<nav id="levels">
+  <button data-level="0" type="button">1 · HARBOR ⚓</button>
+  <button data-level="1" type="button">2 · ROCKET 🚀</button>
+  <button data-level="2" type="button">3 · FARM 🌻</button>
+  <span id="msg">Click a difference in either picture. Wrong clicks cost 5 seconds.</span>
+</nav>
 <main id="stage">
-  <section class="panel-wrap" id="wrap-left">
-    <div class="panel-tag">BEFORE · 11 PM</div>
-    <div class="panel" id="panel-left" role="button" aria-label="Before panel. Click a difference."></div>
-  </section>
-  <section class="panel-wrap" id="wrap-right">
-    <div class="panel-tag tag-after">AFTER · THE THIEF WAS HERE</div>
-    <div class="panel" id="panel-right" role="button" aria-label="After panel. Click a difference."></div>
-  </section>
-  <div id="overlay" hidden></div>
+  <figure class="panelWrap"><figcaption>PICTURE A</figcaption><div class="panel" id="panelA"></div></figure>
+  <figure class="panelWrap"><figcaption>PICTURE B</figcaption><div class="panel" id="panelB"></div></figure>
+  <div id="winBox" hidden>
+    <h1>🎉 ALL 7 FOUND!</h1>
+    <p id="winText"></p>
+    <button id="nextBtn" type="button">NEXT SCENE ▶</button>
+  </div>
 </main>
-
-<footer id="ticker">Click what the thief changed — either panel counts. Fast finds build your streak. <b>H</b> hint · <b>R</b> restart</footer>
-
-<script type="module" src="src/main.js"></script>
+<footer>Keyboard: H = hint · 1/2/3 = scene · R = restart &nbsp;|&nbsp; Every difference is big, fair and hidden in plain sight.</footer>
+<script src="scenes.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

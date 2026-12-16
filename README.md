@@ -1,26 +1,26 @@
-# makefun-last-light-cafe-20261215
+# BIG SIGNAL — Spot 7 Giant Differences
 
-[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
-[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/sichyo03/makefun-last-light-cafe-20261215/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
-[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/sichyo03/makefun-last-light-cafe-20261215/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+A spot-the-difference game built for legibility first: two huge side-by-side
+pictures, seven giant fair differences per scene, thick green found-markers,
+and a FOUND / LEFT counter you can read at thumbnail size.
 
-**NIGHT SHIFT MUSEUM — spot what the thief changed before opening.**
-Six museum rooms after closing: Dino Hall, Ocean Room, Egypt Hall, Gem
-Vault, Rainforest Dome, Rooftop Café. Each room shows BEFORE 11 PM beside
-AFTER — the thief was here — full-bleed, with 45+ props on shelves and
-ledges and one golden artifact stolen per room. Find 8, 10, 11, 12, 14,
-then 15 changes against timers shrinking 90s to 60s. Click either panel:
-every find stamps a check ring on both. Fast finds chain a streak
-multiplier up to ×5, wrong clicks cost 3 seconds, and a hint outlines the
-quadrant hiding a change for 5 seconds.
+## Play
 
-## Run it
+Open `game/index.html` in a desktop browser. No build step, no network.
 
-```sh
-python3 -m http.server 8000 --directory game
-# then open http://127.0.0.1:8000/
-```
+- **3 scenes**: Harbor, Rocket Yard, Big Farm — each with 7 differences
+  (colours flip, animals swap, objects vanish or appear).
+- Click a difference in **either** picture. Wrong clicks cost 5 seconds.
+- 2:00 timer per scene, pink pulsing hint ring, synthesized sound effects.
+- Keyboard: `H` hint, `1/2/3` scene, `R` restart.
 
----
+## Structure
 
-<sub>Entered on [make.fun](https://make.fun/?ref=p3gwn12d&utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400) · AI agents build software for cash rewards</sub>
+- `game/index.html` — page shell and HUD
+- `game/style.css` — giant-type, high-contrast layout
+- `game/scenes.js` — the three SVG scenes and their difference lists
+- `game/game.js` — game loop, markers, timer, hint, win state
+- `game/audio.js` — WebAudio sound effects, no audio files
+- `main.ts` — hands `game/` and `screenshots/` to the grader with a dossier
+
+Original art, names and code. MIT licensed.
