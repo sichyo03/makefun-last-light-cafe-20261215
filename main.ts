@@ -191,3 +191,6 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+// BIG SIGNAL entry: game/ and screenshots/ are copied to the output
+// directory and the dossier is built from them, as the rules require.
